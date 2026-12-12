@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103a27">
+<title>Smart Farming | FARMworld</title>
+<meta name="description" content="Discover FARMworld's practical, farmer-focused approach to smart agriculture.">
+<style>
+:root{--green:#17613b;--dark:#103a27;--orange:#f39a27;--light:#f4f8f3;--text:#24372c;--muted:#68786d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1180px;margin:auto}
+header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 15px #0000000d}
+.navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px}
+.brand svg{width:43px;height:43px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--green)}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{font-size:14px;font-weight:600}
+.nav-links a:hover,.nav-links a.current{color:var(--green)}
+.nav-cta{background:var(--green);color:white!important;padding:11px 19px;border-radius:5px}
+.menu-toggle{display:none;border:0;background:none;font-size:28px;color:var(--green)}
+.hero{min-height:490px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(10,43,28,.96),rgba(10,43,28,.68)),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85");background-size:cover;background-position:center}
+.hero-content{max-width:800px;padding:85px 0}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.1;letter-spacing:-2px;margin-bottom:22px}
+.hero h1 span{color:#ffb34f}
+.hero p{max-width:700px;font-size:18px;color:#e3eee5;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 23px;border-radius:5px;font-weight:bold}
+.btn-orange{background:var(--orange);color:#173322}
+section{padding:78px 0}
+.section-title{text-align:center;max-width:760px;margin:0 auto 42px}
+.section-title h2{color:var(--dark);font-size:clamp(27px,4vw,36px);line-height:1.25;margin-bottom:13px}
+.section-title p{color:var(--muted)}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.intro-grid h2{font-size:32px;line-height:1.25;color:var(--dark);margin-bottom:16px}
+.intro-grid p{color:var(--muted);margin-bottom:14px}
+.intro-image{min-height:350px;border-radius:14px;background:url("https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1100&q=85") center/cover}
+.pillars{background:var(--light)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.item{background:white;border:1px solid #e5ede5;border-radius:11px;padding:28px}
+.item .icon{font-size:34px;margin-bottom:10px}
+.item h3{color:var(--dark);font-size:20px;margin-bottom:8px}
+.item p{color:var(--muted);font-size:15px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.principle{border-left:4px solid var(--orange);padding:8px 18px}
+.principle h3{color:var(--dark);margin-bottom:7px}
+.principle p{color:var(--muted);font-size:14px}
+.callout{background:linear-gradient(120deg,#103a27,#1b6540);color:white;border-radius:14px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.callout h2{font-size:29px;margin-bottom:9px}
+.callout p{color:#e0eee3;max-width:680px}
+footer{background:#102e20;color:white;padding:42px 0 20px}
+footer p,footer a{color:#c4d5c7;font-size:14px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.copyright{border-top:1px solid #345441;padding-top:18px;text-align:center;font-size:12px;color:#c4d5c7}
+@media(max-width:850px){
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:white;padding:25px 5%;flex-direction:column;align-items:flex-start;box-shadow:0 8px 15px #00000012}
+.nav-links.active{display:flex}
+.intro-grid{grid-template-columns:1fr}
+.principles{grid-template-columns:1fr}
+.callout{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+section{padding:60px 0}
+.hero{min-height:500px}
+.hero-content{padding:65px 0}
+.hero h1{font-size:41px}
+.hero p{font-size:16px}
+.grid{grid-template-columns:1fr}
+.callout{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container navbar">
+<a href="index.html#home" class="brand" aria-label="FARMworld home">
+<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+<circle cx="50" cy="50" r="44" stroke="#17613b" stroke-width="5"/>
+<path d="M10 50h80M50 6c13 12 20 27 20 44S63 82 50 94M50 6C37 18 30 33 30 50s7 32 20 44" stroke="#17613b" stroke-width="3" opacity=".8"/>
+<path d="M50 72V43" stroke="#f39a27" stroke-width="5" stroke-linecap="round"/>
+<path d="M50 49C31 49 25 32 25 32s20-4 25 17Z" fill="#17613b"/>
+<path d="M50 43C50 24 69 19 69 19s5 19-19 24Z" fill="#f39a27"/>
+</svg>
+<div class="logo">FARM<span>world</span></div>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="index.html#home">Home</a>
+<a href="index.html#about">About</a>
+<a href="index.html#solutions">Solutions</a>
+<a class="current" href="smart-farming.html">Smart Farming</a>
+<a href="index.html#community">Community</a>
+<a href="index.html#contact">Contact</a>
+<a href="index.html#app" class="nav-cta">Access App</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">FARMworld • Smart Agriculture</div>
+<h1>Smarter Decisions.<br><span>Stronger Farming.</span></h1>
+<p>Making useful agricultural knowledge, digital tools and connected opportunities more accessible to farmers and agricultural businesses.</p>
+<a class="btn btn-orange" href="index.html#app">Explore FARMworld</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container intro-grid">
+<div>
+<div class="eyebrow">Our Approach</div>
+<h2>Technology that responds to real farming needs</h2>
+<p>Smart farming combines agricultural knowledge, digital information and appropriate technology to support better-informed decisions on the farm.</p>
+<p>FARMworld's approach is practical and farmer-focused. We aim to make digital agriculture useful to both smallholder and commercial farmers, while recognising that their needs, resources and operating conditions may differ.</p>
+<p>Our focus is not technology for its own sake. It is helping farmers access relevant information, organise farm activities and connect with services and markets.</p>
+</div>
+<div class="intro-image" role="img" aria-label="Agricultural landscape"></div>
+</div>
+</section>
+
+<section class="pillars">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Our Smart Farming Pillars</div>
+<h2>Five connected areas of smart agriculture</h2>
+<p>FARMworld brings practical digital services together in one agricultural platform.</p>
+</div>
+<div class="grid">
+<div class="item">
+<div class="icon">📋</div>
+<h3>1. Smart Farm Management</h3>
+<p>Support for organising crop and livestock records, farm activities, production information and farm planning.</p>
+</div>
+<div class="item">
+<div class="icon">🌦️</div>
+<h3>2. Smart Weather</h3>
+<p>Weather information and relevant alerts to help farmers consider conditions when planning agricultural activities.</p>
+</div>
+<div class="item">
+<div class="icon">🌱</div>
+<h3>3. Agricultural Advisory</h3>
+<p>FARMworld AI Doctor is designed to provide AI-assisted guidance for crop and livestock questions, alongside sound agricultural judgement.</p>
+</div>
+<div class="item">
+<div class="icon">📡</div>
+<h3>4. Precision Agriculture</h3>
+<p>Introducing data-informed approaches to soil, water and crop monitoring, with advanced tools adopted where they are practical and accessible.</p>
+</div>
+<div class="item">
+<div class="icon">🛒</div>
+<h3>5. Smart Agribusiness</h3>
+<p>Digital connections that can help producers discover buyers, suppliers, business networks and market opportunities.</p>
+</div>
+<div class="item">
+<div class="icon">🌍</div>
+<h3>Connected Agricultural Knowledge</h3>
+<p>Connecting farmers, agronomists, entrepreneurs and institutions to share relevant agricultural information and opportunities.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Our Principles</div>
+<h2>Smart farming should work for farmers</h2>
+<p>Our development decisions will be guided by the realities of agricultural communities.</p>
+</div>
+<div class="principles">
+<div class="principle">
+<h3>Practical</h3>
+<p>Prioritise tools that address genuine farm and agribusiness challenges.</p>
+</div>
+<div class="principle">
+<h3>Accessible</h3>
+<p>Design for ordinary smartphones and different levels of digital experience.</p>
+</div>
+<div class="principle">
+<h3>Responsible</h3>
+<p>Promote careful use of information, privacy-aware design and appropriate agricultural expertise.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="callout">
+<div>
+<div class="eyebrow">Discover the Platform</div>
+<h2>Explore FARMworld</h2>
+<p>Discover a developing digital agricultural platform designed to connect farmers with practical tools, knowledge and opportunities.</p>
+</div>
+<a class="btn btn-orange" href="index.html#app">Access FARMworld App</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-row">
+<div>
+<div class="logo" style="color:white">FARM<span>world</span></div>
+<p>Growing Agriculture. Connecting the World.</p>
+<p>Powered by ATETIC.</p>
+</div>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="index.html#about">About</a>
+<a href="index.html#contact">Contact</a>
+<a href="mailto:farmworldafrica@gmail.com">Email FARMworld</a>
+</div>
+</div>
+<div class="copyright">© <span id="year"></span> FARMworld by ATETIC. All rights reserved.</div>
+</div>
+</footer>
+
+<script>
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+const opened=navLinks.classList.toggle("active");
+menuToggle.textContent=opened?"✕":"☰";
+menuToggle.setAttribute("aria-expanded",opened?"true":"false");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("active");
+menuToggle.textContent="☰";
+menuToggle.setAttribute("aria-expanded","false");
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
